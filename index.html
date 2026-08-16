@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de Dose — Mounjaro (tirzepatida)</title>
+<meta name="description" content="Converta a dose de tirzepatida (Mounjaro) em unidades de seringa de insulina (UI) e em mililitros — para caneta de dose única, KwikPen multidose, frasco-ampola ou solução manipulada.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://draudacity.github.io/dose-tirzepatida/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%230f6fd6%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14.6%204.4%2019.6%209.4%22%2F%3E%3Cpath%20d%3D%22M17%206.8%206.6%2017.2l-1.4%203.6%203.6-1.4L19.2%209%22%2F%3E%3Cpath%20d%3D%22M12.4%209.4%2014.6%2011.6%22%2F%3E%3Cpath%20d%3D%22M9.8%2012%2012%2014.2%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calculadora de dose — tirzepatida">
+<meta property="og:title" content="Calculadora de dose — tirzepatida (Mounjaro)">
+<meta property="og:description" content="mg → UI de seringa de insulina, para caneta de dose única, KwikPen multidose, frasco-ampola ou manipulado. Cada formato tem uma concentração diferente — a calculadora usa a certa.">
+<meta property="og:url" content="https://draudacity.github.io/dose-tirzepatida/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculadora de dose — tirzepatida (Mounjaro)">
+<meta name="twitter:description" content="mg → UI de seringa de insulina, para caneta de dose única, KwikPen multidose, frasco-ampola ou manipulado.">
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --panel-2:#f0f2f5; --line:#dfe3e8;
+  --ink:#12161c; --ink-2:#5b6472; --ink-3:#8a94a3;
+  --accent:#0f6fd6; --accent-ink:#ffffff; --accent-soft:#e6f0fd;
+  --liquid:#3aa0ff; --ok:#0e8a4f; --warn:#a86500; --warn-bg:#fdf3e0;
+  --danger:#c02626; --danger-bg:#fdeceb;
+  --radius:14px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1216; --panel:#171b21; --panel-2:#1e242c; --line:#2b323c;
+    --ink:#e8ecf1; --ink-2:#a2adbb; --ink-3:#727e8d;
+    --accent:#4d9bff; --accent-ink:#08131f; --accent-soft:#152437;
+    --liquid:#4d9bff; --ok:#3ecf8e; --warn:#e5a83c; --warn-bg:#2b2312;
+    --danger:#ff7a70; --danger-bg:#31191a;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 16px 80px}
+
+header.top{margin-bottom:18px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--ink-2);font-size:14px;margin:0}
+
+.alert{
+  border:1px solid var(--line); border-left:4px solid var(--warn);
+  background:var(--warn-bg); color:var(--ink);
+  border-radius:10px; padding:11px 14px; font-size:13.5px; margin:14px 0 20px;
+}
+.alert b{display:block;margin-bottom:2px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+
+.card{
+  background:var(--panel); border:1px solid var(--line);
+  border-radius:var(--radius); padding:16px 16px 18px;
+}
+.card + .card{margin-top:16px}
+.card h2{
+  font-size:12px;text-transform:uppercase;letter-spacing:.09em;
+  color:var(--ink-3);margin:0 0 14px;font-weight:600;
+}
+
+label.f{display:block;margin-bottom:13px}
+label.f > span{display:block;font-size:13px;color:var(--ink-2);margin-bottom:5px}
+select,input[type=number],input[type=text]{
+  width:100%;padding:9px 10px;border-radius:9px;
+  border:1px solid var(--line);background:var(--panel-2);color:var(--ink);
+  font-size:15px;font-family:inherit;
+}
+select:focus,input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:12px;color:var(--ink-3);margin-top:4px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chip{
+  padding:6px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel-2);color:var(--ink-2);cursor:pointer;font-size:13px;
+  font-family:inherit;
+}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.seg button{
+  flex:1;padding:9px 6px;border:0;background:var(--panel-2);color:var(--ink-2);
+  cursor:pointer;font-size:13.5px;font-family:inherit;
+}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+
+.readout{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:4px;
+}
+.readout div{background:var(--panel-2);padding:9px 10px}
+.readout dt{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.readout dd{margin:2px 0 0;font-size:15px;font-weight:600;font-family:var(--mono)}
+
+.result{background:linear-gradient(180deg,var(--accent-soft),var(--panel) 70%)}
+.big{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:6px}
+.big .n{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.03em;font-family:var(--mono)}
+.big .u{font-size:15px;color:var(--ink-2);margin-left:5px;font-weight:500;font-family:inherit}
+.big .alt{font-size:22px;font-weight:600;color:var(--ink-2);font-family:var(--mono)}
+
+svg.syr{width:100%;height:auto;display:block;margin:14px 0 6px}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.fact{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.fact .k{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.fact .v{font-size:16px;font-weight:600;margin-top:2px;font-family:var(--mono)}
+
+.msg{border-radius:9px;padding:9px 12px;font-size:13.5px;margin-top:9px;border:1px solid transparent}
+.msg.warn{background:var(--warn-bg);border-color:var(--warn);color:var(--ink)}
+.msg.bad{background:var(--danger-bg);border-color:var(--danger);color:var(--ink)}
+.msg.ok{background:transparent;border-color:var(--line);color:var(--ink-2)}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--ink-3);font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+tbody tr:hover{background:var(--panel-2)}
+td.num{font-family:var(--mono)}
+.tablewrap{overflow-x:auto}
+caption{caption-side:bottom;text-align:left;color:var(--ink-3);font-size:12px;padding-top:9px}
+
+details{border-top:1px solid var(--line);padding:11px 0 0;margin-top:11px}
+details summary{cursor:pointer;font-size:13.5px;color:var(--ink-2);font-weight:600}
+details p,details li{font-size:13.5px;color:var(--ink-2)}
+footer{margin-top:26px;font-size:12.5px;color:var(--ink-3);line-height:1.7}
+footer a{color:var(--ink-2)}
+code{font-family:var(--mono);background:var(--panel-2);padding:1px 5px;border-radius:5px;font-size:12.5px}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Calculadora de dose — Mounjaro (tirzepatida)</h1>
+  <p class="sub">Converta miligramas em unidades de seringa de insulina (UI) e em mililitros, para qualquer apresentação: caneta de dose única, KwikPen multidose, frasco-ampola ou solução manipulada.</p>
+</header>
+
+<div class="alert">
+  <b>Aviso importante</b>
+  Ferramenta de apoio ao cálculo, sem valor de prescrição. A tirzepatida é medicamento sob prescrição com retenção de receita. Aspirar o conteúdo de canetas com seringa não é o modo de uso aprovado em bula e envolve riscos de erro de dose, perda de esterilidade e de estabilidade do produto. Confirme toda dose com seu médico ou farmacêutico.
+</div>
+
+<div class="grid">
+  <div>
+    <!-- ================= APRESENTAÇÃO ================= -->
+    <section class="card">
+      <h2>1 · Apresentação de origem</h2>
+
+      <label class="f">
+        <span>Formato do produto</span>
+        <select id="apres"></select>
+        <span class="hint" id="apresHint"></span>
+      </label>
+
+      <div id="forcaBox">
+        <label class="f" style="margin-bottom:6px"><span>Concentração da caixa (mg no rótulo)</span></label>
+        <div class="chips" id="forcaChips"></div>
+      </div>
+
+      <div id="manipBox" class="hidden">
+        <div class="row2">
+          <label class="f">
+            <span>Tirzepatida total no frasco (mg)</span>
+            <input type="number" id="manipMg" value="30" min="0.1" step="0.5">
+          </label>
+          <label class="f">
+            <span>Volume final da solução (mL)</span>
+            <input type="number" id="manipMl" value="3" min="0.1" step="0.1">
+          </label>
+        </div>
+        <p class="hint" style="margin-top:-6px">Para pó liofilizado, informe o volume de diluente (água bacteriostática) usado na reconstituição.</p>
+      </div>
+
+      <dl class="readout">
+        <div><dt>Concentração</dt><dd id="roConc">—</dd></div>
+        <div><dt>Volume total</dt><dd id="roVol">—</dd></div>
+        <div><dt>Massa total</dt><dd id="roMass">—</dd></div>
+      </dl>
+
+      <details>
+        <summary>Ajuste fino: volume realmente aproveitável</summary>
+        <label class="f" style="margin-top:10px">
+          <span>Volume que você consegue aspirar do dispositivo (mL)</span>
+          <input type="number" id="volUtil" step="0.05" min="0.05">
+        </label>
+        <p class="hint" style="margin-top:-8px">Canetas e frascos têm sobrepreenchimento e espaço morto. O padrão usa o volume nominal de bula. Se você mediu na prática um volume diferente, ajuste aqui — isso muda apenas a contagem de doses por dispositivo, nunca a concentração.</p>
+      </details>
+    </section>
+
+    <!-- ================= DOSE / SERINGA ================= -->
+    <section class="card">
+      <h2>2 · Dose desejada e seringa</h2>
+
+      <div class="seg" role="group">
+        <button id="modeMg" aria-pressed="true">mg &rarr; UI</button>
+        <button id="modeUi" aria-pressed="false">UI &rarr; mg</button>
+      </div>
+
+      <div id="mgBox">
+        <div class="chips" id="doseChips"></div>
+        <label class="f">
+          <span>Dose alvo por aplicação (mg)</span>
+          <input type="number" id="doseMg" value="2.5" min="0.05" step="0.25">
+        </label>
+      </div>
+
+      <div id="uiBox" class="hidden">
+        <label class="f">
+          <span>Volume aspirado na seringa (UI)</span>
+          <input type="number" id="doseUi" value="50" min="0.5" step="0.5">
+          <span class="hint">Em seringas de insulina U-100: 100 UI = 1 mL, logo 1 UI = 0,01 mL.</span>
+        </label>
+      </div>
+
+      <div class="row2">
+        <label class="f">
+          <span>Seringa</span>
+          <select id="syr"></select>
+        </label>
+        <label class="f">
+          <span>Menor traço legível</span>
+          <select id="step"></select>
+        </label>
+      </div>
+      <p class="hint" style="margin-top:-6px">Doses pequenas ficam muito mais precisas em seringa de 0,3 mL ou 0,5 mL, que têm traço de 1 UI. A de 1 mL costuma ter traço de 2 UI.</p>
+    </section>
+  </div>
+
+  <div>
+    <!-- ================= RESULTADO ================= -->
+    <section class="card result">
+      <h2>3 · Resultado</h2>
+      <div class="big">
+        <div><span class="n" id="outUi">—</span><span class="u">UI na seringa</span></div>
+        <div><span class="alt" id="outMl">—</span><span class="u">mL</span></div>
+      </div>
+      <svg class="syr" id="syrSvg" viewBox="0 0 720 200" role="img" aria-label="Ilustração da seringa com o êmbolo na posição calculada"></svg>
+      <div id="msgs"></div>
+      <div class="facts">
+        <div class="fact"><div class="k">Dose realmente aplicada</div><div class="v" id="fDose">—</div></div>
+        <div class="fact"><div class="k">Desvio da dose alvo</div><div class="v" id="fErr">—</div></div>
+        <div class="fact"><div class="k">Doses por dispositivo</div><div class="v" id="fDoses">—</div></div>
+        <div class="fact"><div class="k">Sobra no dispositivo</div><div class="v" id="fSobra">—</div></div>
+      </div>
+
+      <details>
+        <summary>Custo por aplicação (opcional)</summary>
+        <div class="row2" style="margin-top:10px">
+          <label class="f">
+            <span>Preço pago pela caixa (R$)</span>
+            <input type="number" id="preco" min="0" step="10" placeholder="ex.: 1800">
+          </label>
+          <label class="f">
+            <span>Dispositivos na caixa</span>
+            <input type="number" id="qtdCx" value="1" min="1" step="1">
+          </label>
+        </div>
+        <div class="facts" style="margin-top:0">
+          <div class="fact"><div class="k">Custo por mg</div><div class="v" id="fCustoMg">—</div></div>
+          <div class="fact"><div class="k">Custo por aplicação</div><div class="v" id="fCustoDose">—</div></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Como a conta é feita</summary>
+        <p id="formula" style="line-height:1.9"></p>
+      </details>
+    </section>
+  </div>
+</div>
+
+<!-- ================= TABELA ================= -->
+<section class="card">
+  <h2>Todas as apresentações e suas concentrações</h2>
+  <div class="tablewrap">
+    <table id="tabela">
+      <thead>
+        <tr>
+          <th>Rótulo</th>
+          <th>Caneta dose única<br>0,5 mL</th>
+          <th>Frasco-ampola<br>0,5 mL</th>
+          <th>KwikPen / frasco multidose<br>0,6 mL por dose</th>
+          <th>UI p/ dose cheia<br>(dose única)</th>
+          <th>UI p/ dose cheia<br>(multidose)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+      <caption>
+        Ponto central: a mesma marcação de mg tem <b>concentrações diferentes</b> conforme o formato. Uma caneta de 5 mg de dose única é 10 mg/mL; um KwikPen de 5 mg é 8,33 mg/mL. Aspirar 0,5 mL de cada um resulta em doses diferentes. Sempre selecione o formato correto antes de calcular.
+      </caption>
+    </table>
+  </div>
+</section>
+
+<!-- ================= REFERÊNCIA ================= -->
+<section class="card">
+  <h2>Referência clínica</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Período</th><th>Dose semanal</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td>Semanas 1–4</td><td class="num">2,5 mg</td><td>Dose de início; não é dose de manutenção</td></tr>
+        <tr><td>Semanas 5–8</td><td class="num">5 mg</td><td>Primeira dose terapêutica</td></tr>
+        <tr><td>A partir daí</td><td class="num">+2,5 mg</td><td>Aumentos a cada 4 semanas no mínimo, conforme tolerância</td></tr>
+        <tr><td>Máximo adulto</td><td class="num">15 mg</td><td>Dose máxima aprovada, 1x por semana</td></tr>
+        <tr><td>Máximo pediátrico (≥10 anos, DM2)</td><td class="num">10 mg</td><td>Conforme bula</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details open>
+    <summary>Pontos de atenção ao aspirar</summary>
+    <ul>
+      <li><b>Concentração é tudo.</b> UI é medida de volume, não de massa. A mesma marca de 20 UI entrega massas diferentes em cada apresentação.</li>
+      <li><b>Espaço morto da seringa.</b> Seringas de insulina com agulha fixa têm espaço morto mínimo. Seringas com agulha removível retêm volume no bico e desperdiçam produto a cada aspiração.</li>
+      <li><b>Sobrepreenchimento.</b> O volume aproveitável real pode diferir do nominal de bula. Use o ajuste fino se quiser contar doses com base no que você mediu.</li>
+      <li><b>Esterilidade.</b> Canetas de dose única e frascos de dose única não têm conservante e são desenhados para uma única perfuração. Múltiplas entradas geram risco microbiológico.</li>
+      <li><b>Bolhas de ar.</b> Ar aspirado junto reduz a massa entregue. Purgue com a agulha para cima antes de conferir a marcação.</li>
+      <li><b>Doses abaixo de 5 UI</b> em seringa de 1 mL com traço de 2 UI têm erro relativo alto. Prefira seringa de 0,3 mL.</li>
+    </ul>
+  </details>
+</section>
+
+<footer>
+  Concentrações conforme bula do fabricante: caneta e frasco de dose única entregam a dose rotulada em 0,5 mL; KwikPen e frasco multidose contêm 2,4 mL e entregam 4 doses de 0,6 mL cada.
+  No Brasil, a Anvisa registrou a versão multidose (KwikPen) em 18 de março de 2026, nas seis concentrações de 2,5 a 15 mg.
+  Fontes: <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2d7da5d-ad07-4228-955f-cf7e355c8cc0" target="_blank" rel="noopener">DailyMed — bula Mounjaro/Mounjaro KwikPen</a> ·
+  <a href="https://www.ema.europa.eu/en/documents/product-information/mounjaro-epar-product-information_en.pdf" target="_blank" rel="noopener">EMA — informação do produto</a> ·
+  <a href="https://consultaremedios.com.br/mounjaro/bula" target="_blank" rel="noopener">Bula Mounjaro (Brasil)</a> ·
+  <a href="https://guiadafarmacia.com.br/anvisa-aprova-mounjaro-com-multiplas-doses-em-uma-unica-caneta/" target="_blank" rel="noopener">Anvisa aprova Mounjaro multidose</a>.
+  <br>Não substitui orientação médica.
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* ---------- dados das apresentações ---------- */
+const FORCAS = [2.5, 5, 7.5, 10, 12.5, 15];
+
+const APRES = {
+  caneta_unica: {
+    nome: "Caneta de dose única (pré-cheia, 1 aplicação)",
+    hint: "Formato tradicional, uma caneta por semana. Entrega a dose do rótulo em 0,5 mL.",
+    volDose: 0.5, doses: 1, forcas: FORCAS
+  },
+  kwikpen: {
+    nome: "KwikPen — caneta multidose (4 aplicações)",
+    hint: "2,4 mL no total, 4 doses de 0,6 mL. Concentração menor que a caneta de dose única de mesmo rótulo.",
+    volDose: 0.6, doses: 4, forcas: FORCAS
+  },
+  frasco_unico: {
+    nome: "Frasco-ampola de dose única (0,5 mL)",
+    hint: "Frasco de vidro para aspiração com seringa. Mesma concentração da caneta de dose única.",
+    volDose: 0.5, doses: 1, forcas: FORCAS
+  },
+  frasco_multi: {
+    nome: "Frasco-ampola multidose (4 doses de 0,6 mL)",
+    hint: "2,4 mL no total. Mesma concentração do KwikPen de mesmo rótulo.",
+    volDose: 0.6, doses: 4, forcas: FORCAS
+  },
+  manipulado: {
+    nome: "Manipulado / genérico — informar mg e volume",
+    hint: "Para tirzepatida manipulada ou reconstituída. Informe a massa total e o volume final da solução.",
+    custom: true
+  }
+};
+
+const SERINGAS = [
+  { id:"s03", nome:"Insulina 0,3 mL — 30 UI", cap:30, step:1 },
+  { id:"s05", nome:"Insulina 0,5 mL — 50 UI", cap:50, step:1 },
+  { id:"s10", nome:"Insulina 1 mL — 100 UI", cap:100, step:2 },
+  { id:"tb",  nome:"Tuberculina 1 mL — traços de 0,01 mL", cap:100, step:1 }
+];
+
+const STEPS = [
+  { v:0.5, label:"0,5 UI (0,005 mL)" },
+  { v:1,   label:"1 UI (0,01 mL)" },
+  { v:2,   label:"2 UI (0,02 mL)" },
+  { v:5,   label:"5 UI (0,05 mL)" }
+];
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const nf = (n, d=2) => Number(n).toLocaleString("pt-BR", {minimumFractionDigits:d, maximumFractionDigits:d});
+const nfa = (n, d=2) => Number(n).toLocaleString("pt-BR", {maximumFractionDigits:d});
+
+/* ---------- estado ---------- */
+const state = {
+  apres: "kwikpen",
+  forca: 5,
+  manipMg: 30,
+  manipMl: 3,
+  volUtilOverride: null,
+  modo: "mg",
+  doseMg: 2.5,
+  doseUi: 50,
+  syr: "s05",
+  step: 1
+};
+
+/* ---------- montagem dos controles ---------- */
+(function build(){
+  const sel = $("apres");
+  for (const [k,v] of Object.entries(APRES)){
+    const o = document.createElement("option");
+    o.value = k; o.textContent = v.nome; sel.appendChild(o);
+  }
+  sel.value = state.apres;
+
+  const fc = $("forcaChips");
+  FORCAS.forEach(f => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button";
+    b.textContent = nfa(f,2) + " mg";
+    b.dataset.v = f;
+    b.addEventListener("click", () => { state.forca = f; state.volUtilOverride = null; render(); });
+    fc.appendChild(b);
+  });
+
+  const dc = $("doseChips");
+  FORCAS.forEach(f => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button";
+    b.textContent = nfa(f,2) + " mg";
+    b.dataset.v = f;
+    b.addEventListener("click", () => { state.doseMg = f; $("doseMg").value = f; render(); });
+    dc.appendChild(b);
+  });
+
+  const ss = $("syr");
+  SERINGAS.forEach(s => {
+    const o = document.createElement("option");
+    o.value = s.id; o.textContent = s.nome; ss.appendChild(o);
+  });
+  ss.value = state.syr;
+
+  const st = $("step");
+  STEPS.forEach(s => {
+    const o = document.createElement("option");
+    o.value = s.v; o.textContent = s.label; st.appendChild(o);
+  });
+  st.value = state.step;
+})();
+
+/* ---------- listeners ---------- */
+$("apres").addEventListener("change", e => {
+  state.apres = e.target.value;
+  state.volUtilOverride = null;
+  const s = SERINGAS.find(x => x.id === state.syr);
+  render();
+});
+$("manipMg").addEventListener("input", e => { state.manipMg = parseFloat(e.target.value)||0; state.volUtilOverride=null; render(); });
+$("manipMl").addEventListener("input", e => { state.manipMl = parseFloat(e.target.value)||0; state.volUtilOverride=null; render(); });
+$("volUtil").addEventListener("input", e => { state.volUtilOverride = parseFloat(e.target.value)||null; render(); });
+$("doseMg").addEventListener("input", e => { state.doseMg = parseFloat(e.target.value)||0; render(); });
+$("doseUi").addEventListener("input", e => { state.doseUi = parseFloat(e.target.value)||0; render(); });
+$("syr").addEventListener("change", e => {
+  state.syr = e.target.value;
+  const s = SERINGAS.find(x => x.id === state.syr);
+  state.step = s.step; $("step").value = s.step;
+  render();
+});
+$("step").addEventListener("change", e => { state.step = parseFloat(e.target.value); render(); });
+$("modeMg").addEventListener("click", () => { state.modo = "mg"; render(); });
+$("modeUi").addEventListener("click", () => { state.modo = "ui"; render(); });
+$("preco").addEventListener("input", render);
+$("qtdCx").addEventListener("input", render);
+
+/* ---------- cálculo ---------- */
+function presentation(){
+  const a = APRES[state.apres];
+  if (a.custom){
+    const mg = state.manipMg, ml = state.manipMl;
+    return {
+      custom:true,
+      conc: ml > 0 ? mg/ml : 0,
+      volTotal: ml,
+      massaTotal: mg,
+      doses: null,
+      volDose: null
+    };
+  }
+  const conc = state.forca / a.volDose;
+  const volTotal = a.volDose * a.doses;
+  return {
+    custom:false,
+    conc,
+    volTotal,
+    massaTotal: state.forca * a.doses,
+    doses: a.doses,
+    volDose: a.volDose
+  };
+}
+
+function render(){
+  const a = APRES[state.apres];
+  const p = presentation();
+
+  /* visibilidade */
+  $("apresHint").textContent = a.hint;
+  $("forcaBox").classList.toggle("hidden", !!a.custom);
+  $("manipBox").classList.toggle("hidden", !a.custom);
+  $("mgBox").classList.toggle("hidden", state.modo !== "mg");
+  $("uiBox").classList.toggle("hidden", state.modo !== "ui");
+  $("modeMg").setAttribute("aria-pressed", state.modo === "mg");
+  $("modeUi").setAttribute("aria-pressed", state.modo === "ui");
+  [...$("forcaChips").children].forEach(b =>
+    b.setAttribute("aria-pressed", parseFloat(b.dataset.v) === state.forca));
+  [...$("doseChips").children].forEach(b =>
+    b.setAttribute("aria-pressed", state.modo === "mg" && Math.abs(parseFloat(b.dataset.v) - state.doseMg) < 1e-9));
+
+  /* readout da apresentação */
+  $("roConc").textContent = p.conc > 0 ? nf(p.conc, 2) + " mg/mL" : "—";
+  $("roVol").textContent  = p.volTotal > 0 ? nfa(p.volTotal, 2) + " mL" : "—";
+  $("roMass").textContent = p.massaTotal > 0 ? nfa(p.massaTotal, 2) + " mg" : "—";
+
+  const volUtil = state.volUtilOverride && state.volUtilOverride > 0 ? state.volUtilOverride : p.volTotal;
+  if (document.activeElement !== $("volUtil")) $("volUtil").value = nfa(volUtil, 2).replace(",", ".");
+
+  const syr = SERINGAS.find(x => x.id === state.syr);
+  const step = state.step;
+  const msgs = [];
+
+  if (p.conc <= 0){
+    $("outUi").textContent = "—"; $("outMl").textContent = "—";
+    ["fDose","fErr","fDoses","fSobra","fCustoMg","fCustoDose"].forEach(i => $(i).textContent = "—");
+    drawSyringe(syr.cap, 0, step);
+    $("msgs").innerHTML = '<div class="msg bad">Informe a massa e o volume da solução.</div>';
+    $("formula").textContent = "";
+    return;
+  }
+
+  /* núcleo do cálculo */
+  let alvoMg, uiExata;
+  if (state.modo === "mg"){
+    alvoMg = state.doseMg;
+    uiExata = (alvoMg / p.conc) * 100;
+  } else {
+    uiExata = state.doseUi;
+    alvoMg = (uiExata / 100) * p.conc;
+  }
+
+  const uiArred = Math.round(uiExata / step) * step;
+  const mlArred = uiArred / 100;
+  const doseReal = mlArred * p.conc;
+  const erro = alvoMg > 0 ? ((doseReal - alvoMg) / alvoMg) * 100 : 0;
+
+  const dosesPorDisp = mlArred > 0 ? Math.floor((volUtil + 1e-9) / mlArred) : 0;
+  const sobra = mlArred > 0 ? volUtil - dosesPorDisp * mlArred : volUtil;
+
+  /* saída */
+  const decUi = step < 1 ? 1 : 0;
+  $("outUi").textContent = uiArred > 0 ? nfa(uiArred, 1) : "0";
+  $("outMl").textContent = nf(mlArred, 3);
+  $("fDose").textContent = nf(doseReal, 3) + " mg";
+  $("fErr").textContent  = (erro >= 0 ? "+" : "") + nf(erro, 1) + " %";
+  $("fDoses").textContent = dosesPorDisp > 0 ? dosesPorDisp + "×" : "0";
+  $("fSobra").textContent = nf(Math.max(0, sobra), 3) + " mL";
+
+  $("fErr").style.color = Math.abs(erro) > 5 ? "var(--danger)" : (Math.abs(erro) > 1 ? "var(--warn)" : "var(--ok)");
+
+  drawSyringe(syr.cap, uiArred, step);
+
+  /* mensagens */
+  if (uiArred > syr.cap){
+    msgs.push(["bad", `Volume acima da capacidade da seringa selecionada (${syr.cap} UI). Escolha uma seringa maior ou divida a aplicação — o que não é recomendado sem orientação.`]);
+  }
+  if (uiArred > 0 && uiArred < 5){
+    msgs.push(["warn", "Volume muito pequeno para leitura confiável. Prefira a seringa de 0,3 mL, ou use uma apresentação de concentração menor."]);
+  }
+  if (Math.abs(erro) > 5 && uiArred > 0){
+    msgs.push(["warn", `A marcação da seringa não permite acertar a dose alvo: o desvio é de ${nf(erro,1)} %. Considere outra seringa ou outro traço.`]);
+  }
+  if (state.modo === "mg" && alvoMg > 15){
+    msgs.push(["bad", "Dose acima de 15 mg por semana, que é o máximo aprovado em bula para adultos."]);
+  }
+  if (!APRES[state.apres].custom && state.modo === "mg" && Math.abs(alvoMg - state.forca) < 1e-9){
+    msgs.push(["ok", `Esta é a dose cheia da apresentação: corresponde a uma aplicação inteira de ${nfa(APRES[state.apres].volDose,2)} mL.`]);
+  }
+  if (APRES[state.apres].doses === 1 && dosesPorDisp > 1){
+    msgs.push(["warn", `Este é um dispositivo de dose única, sem conservante. Fracioná-lo em ${dosesPorDisp} aplicações significa perfurá-lo várias vezes, com risco microbiológico e sem respaldo de bula.`]);
+  }
+  $("msgs").innerHTML = msgs.map(([c,t]) => `<div class="msg ${c}">${t}</div>`).join("");
+
+  /* custo */
+  const preco = parseFloat($("preco").value);
+  const qtd = Math.max(1, parseInt($("qtdCx").value) || 1);
+  if (preco > 0 && p.massaTotal > 0){
+    const massaCaixa = p.massaTotal * qtd;
+    $("fCustoMg").textContent = "R$ " + nf(preco / massaCaixa, 2);
+    $("fCustoDose").textContent = doseReal > 0 ? "R$ " + nf((preco / massaCaixa) * doseReal, 2) : "—";
+  } else {
+    $("fCustoMg").textContent = "—";
+    $("fCustoDose").textContent = "—";
+  }
+
+  /* fórmula */
+  $("formula").innerHTML =
+    `Concentração = massa ÷ volume = <code>${nfa(p.massaTotal,2)} mg ÷ ${nfa(p.volTotal,2)} mL = ${nf(p.conc,2)} mg/mL</code><br>` +
+    `Volume da dose = dose ÷ concentração = <code>${nf(alvoMg,3)} mg ÷ ${nf(p.conc,2)} mg/mL = ${nf(alvoMg/p.conc,3)} mL</code><br>` +
+    `Unidades = volume × 100 = <code>${nf(alvoMg/p.conc,3)} mL × 100 = ${nf(uiExata,2)} UI</code><br>` +
+    `Arredondado ao traço de ${nfa(step,1)} UI = <code>${nfa(uiArred,1)} UI</code>, entregando <code>${nf(doseReal,3)} mg</code>`;
+}
+
+/* ---------- desenho da seringa ---------- */
+const SVGMONO = "ui-monospace, Menlo, Consolas, monospace";
+
+function drawSyringe(cap, fillUi, step){
+  const x0 = 96, x1 = 656, yTop = 58, h = 62, yBot = yTop + h;
+  const frac = Math.max(0, Math.min(1, cap > 0 ? fillUi / cap : 0));
+  const xFill = x0 + (x1 - x0) * frac;
+
+  const major = cap <= 30 ? 5 : cap <= 50 ? 10 : 20;
+  const minor = cap <= 30 ? 1 : cap <= 50 ? 2 : 5;
+
+  let ticks = "";
+  for (let u = 0; u <= cap + 1e-9; u += minor){
+    const x = x0 + (x1 - x0) * (u / cap);
+    const isMajor = Math.abs(u / major - Math.round(u / major)) < 1e-9;
+    ticks += `<line x1="${x.toFixed(1)}" y1="${yTop}" x2="${x.toFixed(1)}" y2="${(yTop + (isMajor ? 20 : 11)).toFixed(1)}" stroke="var(--ink-3)" stroke-width="${isMajor ? 2 : 1.2}"/>`;
+    if (isMajor){
+      ticks += `<text x="${x.toFixed(1)}" y="${yTop - 12}" fill="var(--ink-3)" font-size="19" font-family="${SVGMONO}" text-anchor="middle">${u}</text>`;
+    }
+  }
+
+  const labX = Math.min(Math.max(xFill, 40), 690);
+  const label = fillUi > 0
+    ? `<g><line x1="${xFill.toFixed(1)}" y1="${yBot + 4}" x2="${xFill.toFixed(1)}" y2="${yBot + 24}" stroke="var(--accent)" stroke-width="2.5"/>
+       <text x="${labX.toFixed(1)}" y="${yBot + 52}" fill="var(--accent)" font-size="27" font-weight="700" font-family="${SVGMONO}" text-anchor="middle">${nfa(fillUi,1)} UI</text></g>`
+    : "";
+
+  $("syrSvg").innerHTML = `
+    <!-- agulha -->
+    <line x1="18" y1="${yTop + h/2}" x2="66" y2="${yTop + h/2}" stroke="var(--ink-3)" stroke-width="3.5"/>
+    <rect x="66" y="${yTop + h/2 - 9}" width="30" height="18" rx="3" fill="var(--panel-2)" stroke="var(--line)"/>
+    <!-- corpo -->
+    <rect x="${x0}" y="${yTop}" width="${x1 - x0}" height="${h}" rx="4" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.5"/>
+    <!-- líquido -->
+    <rect x="${x0}" y="${yTop}" width="${Math.max(0, xFill - x0).toFixed(1)}" height="${h}" rx="4" fill="var(--liquid)" opacity="0.35"/>
+    <rect x="${(xFill - 3).toFixed(1)}" y="${yTop}" width="3" height="${h}" fill="var(--accent)" opacity="${fillUi > 0 ? 0.9 : 0}"/>
+    ${ticks}
+    <!-- êmbolo -->
+    <rect x="${xFill.toFixed(1)}" y="${yTop + 7}" width="${Math.max(0, x1 - xFill).toFixed(1)}" height="${h - 14}" fill="var(--panel)" opacity="0.5"/>
+    <rect x="${x1}" y="${yTop - 8}" width="9" height="${h + 16}" rx="2" fill="var(--panel-2)" stroke="var(--line)"/>
+    <rect x="${x1 + 9}" y="${yTop + h/2 - 6}" width="34" height="12" rx="2" fill="var(--panel-2)" stroke="var(--line)"/>
+    <rect x="${x1 + 43}" y="${yTop - 14}" width="10" height="${h + 28}" rx="3" fill="var(--panel-2)" stroke="var(--line)"/>
+    ${label}
+  `;
+}
+
+/* ---------- tabela comparativa ---------- */
+(function tabela(){
+  const tb = document.querySelector("#tabela tbody");
+  FORCAS.forEach(f => {
+    const cU = f / 0.5, cM = f / 0.6;
+    tb.insertAdjacentHTML("beforeend", `
+      <tr>
+        <td><b>${nfa(f,2)} mg</b></td>
+        <td class="num">${nf(cU,2)} mg/mL</td>
+        <td class="num">${nf(cU,2)} mg/mL</td>
+        <td class="num">${nf(cM,2)} mg/mL</td>
+        <td class="num">50 UI</td>
+        <td class="num">60 UI</td>
+      </tr>`);
+  });
+})();
+
+render();
+</script>
+</body>
+</html>
